@@ -11,7 +11,7 @@ Para investigar uma falha, obtenha o horário aproximado relatado e compare hist
 
 Os horários dos registros estão em UTC. Use o fuso de `get_system_info` e o contexto do usuário para apresentar horários locais. A GPU tem seu próprio `sampled_utc`; sua frequência de coleta é menor que a das métricas gerais.
 
-Trate `null` e capacidades indisponíveis como falta de dados. Não confunda atividade do disco com espaço ocupado ou saúde SMART. Esta versão não mede temperatura da CPU, FPS, integridade de RAM nem inventário de drivers. Médias baixas não descartam picos curtos ou saturação de um núcleo. Alertas e coincidências de horário não comprovam causa.
+Trate `null` e capacidades indisponíveis como falta de dados. Não confunda atividade do disco com espaço ocupado ou saúde SMART. Temperaturas da CPU e RPM podem aparecer em metrics.sensors quando o coletor opcional estiver disponível. Verifique sampled_utc, status e capabilities. Zero RPM não comprova falha: há fans com parada automática e conectores vazios. Não confunda temperaturas atuais com limites térmicos. Esta versão não mede FPS, integridade de RAM nem inventário de drivers. Médias baixas não descartam picos curtos ou saturação de um núcleo. Alertas e coincidências de horário não comprovam causa.
 
 Separe fatos, hipóteses e lacunas. Identifique o aplicativo/provedor e o evento concreto antes de recomendar mudanças. Uma consulta aos logs não autoriza instalar drivers, desinstalar aplicativos, reiniciar o Windows ou alterar configurações. Registre `mark_incident` quando o usuário pedir um marcador, com uma observação curta e sem dados sensíveis.
 

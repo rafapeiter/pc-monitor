@@ -2,15 +2,16 @@
 
 Monitor local de desempenho e eventos do Windows, com interface em português e **integração MCP incluída** (Model Context Protocol). O servidor MCP permite que assistentes compatíveis consultem as métricas, o histórico e os eventos deste computador e registrem marcadores quando solicitado.
 
-Versão do código: **2.0.2**.
+Versão do código: **2.1.0**. A versão 2.1.0 adiciona temperaturas e fans; consulte [SENSORES.md](SENSORES.md).
 
 ## Baixar e executar
 
-**[Baixar PC Monitor 2.0.2 para Windows x64](https://github.com/rafapeiter/pc-monitor/releases/download/v2.0.2/PCMonitor-v2.0.2-win-x64.zip)**
+**[Baixar PC Monitor 2.1.0 para Windows x64](https://github.com/rafapeiter/pc-monitor/releases/download/v2.1.0/PCMonitor-v2.1.0-win-x64.zip)**
 
-1. Baixe o arquivo ZIP na [página da release](https://github.com/rafapeiter/pc-monitor/releases/tag/v2.0.2).
+1. Baixe o arquivo ZIP na [página da release](https://github.com/rafapeiter/pc-monitor/releases/tag/v2.1.0).
 2. Extraia todo o conteúdo para uma pasta no computador.
 3. Abra `PCMonitor.exe` dentro da pasta extraída.
+4. Para temperaturas e RPM, abra **Temperaturas e fans → Configurar coletor de sensores**. O Windows pedirá permissão administrativa. Se necessário, o instalador baixará o driver oficial PawnIO e verificará hash e assinatura.
 
 O pacote já contém o executável, as bibliotecas necessárias, o servidor `PCMonitor.Mcp.exe` e a integração MCP com skill. Não é preciso compilar para usar. Mantenha os arquivos e as subpastas juntos; a configuração do cliente MCP é explicada na seção **Integração MCP** abaixo.
 
@@ -98,7 +99,7 @@ Por padrão, métricas são coletadas a cada 2 segundos; processos, a cada 5 seg
 
 As consultas de histórico têm leitura limitada: a cobertura efetivamente retornada pode ser menor que o intervalo solicitado. Valores `null` representam dados indisponíveis.
 
-Não são medidos FPS, temperatura da CPU, saúde SMART, integridade física da RAM ou inventário de drivers. Alertas não comprovam defeito nem estabelecem a causa de uma queda de desempenho.
+Temperaturas da CPU, GPU e discos e RPM de fans são opcionais e dependem de sensores compatíveis; consulte SENSORES.md. Não são medidos FPS, saúde SMART, integridade física da RAM ou inventário de drivers. Alertas não comprovam defeito nem estabelecem a causa de uma queda de desempenho.
 
 ## Organização
 
@@ -106,7 +107,7 @@ Não são medidos FPS, temperatura da CPU, saúde SMART, integridade física da 
 - `build.ps1`: compilação e montagem do servidor da integração.
 - `integration/pc-monitor-plugin/`: integração MCP e instruções do assistente.
 - `AJUDA.txt`: guia detalhado do aplicativo.
-- `NOVIDADES.txt`: alterações da versão 2.0.2.
+- `NOVIDADES.txt`: alterações da versão 2.1.0.
 - `THIRD-PARTY.txt` e `MODERNWPF-LICENSE.txt`: dependência da interface e sua licença.
 
 O arquivo `MODERNWPF-LICENSE.txt` se aplica à biblioteca ModernWpfUI. Ele não define uma licença para o código do PC Monitor.

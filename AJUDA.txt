@@ -1,3 +1,5 @@
+TEMPERATURAS E FANS: consulte SENSORES.md e a nova página do painel.
+
 PC MONITOR — AJUDA E FUNCIONAMENTO
 F1 ou botão Ajuda abre este conteúdo no programa.
 
@@ -159,7 +161,7 @@ Ocultação parcial
 O programa tenta ocultar caminhos de perfil e alguns padrões de segredos. Isso não garante a remoção de todos os dados pessoais. Os dados ficam locais até uma consulta solicitada pelo chat ou uma exportação compartilhada por você; o conteúdo consultado pode passar a fazer parte da conversa.
 
 O que esta versão não mede
-Não mede temperatura da CPU, saúde SMART dos discos, FPS por quadro, integridade física da RAM ou todos os drivers instalados. Não analisa minidumps e não captura automaticamente todos os arquivos de log dos jogos. Também não executa teste físico ou teste de estresse.
+Temperatura da CPU e RPM dependem do coletor opcional; veja SENSORES.md. Não mede, saúde SMART dos discos, FPS por quadro, integridade física da RAM ou todos os drivers instalados. Não analisa minidumps e não captura automaticamente todos os arquivos de log dos jogos. Também não executa teste físico ou teste de estresse.
 
 Permissões e sensores
 Alguns processos ou canais de eventos podem estar inacessíveis à conta atual. A ausência de um sensor ou uma falha de leitura não demonstra defeito da peça. Uma execução encerrada sem registro pode ser término forçado, reinício, falta de energia ou falha do próprio monitor.

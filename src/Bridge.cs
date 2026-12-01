@@ -11,6 +11,20 @@ using System.Threading;
 using System.Web.Script.Serialization;
 
 namespace PCMonitor {
+ public static class HistoryPage {
+  // A tool reply contains both text and structured JSON, so leave room for both.
+  public static List<Dictionary<string,object>> Bound(List<Dictionary<string,object>> rows,int characterBudget=512*1024){
+   var selected=rows;
+   while(selected.Count>0){
+    long size=2;foreach(var row in selected)size+=Json.Write(row).Length+1;
+    if(size<=characterBudget)return selected;
+    if(selected.Count==1)throw new ArgumentException("Uma amostra excede o limite de resposta do histórico.");
+    int count=Math.Max(1,selected.Count/2);var next=new List<Dictionary<string,object>>();
+    for(int i=0;i<count;i++)next.Add(selected[count==1?0:(int)Math.Round(i*(selected.Count-1.0)/(count-1))]);
+    selected=next;
+   }return selected;
+  }
+ }
  public static class Json {
   public static JavaScriptSerializer Serializer(){return new JavaScriptSerializer{MaxJsonLength=4*1024*1024,RecursionLimit=80};}
   public static string Write(object x){return Serializer().Serialize(x);}

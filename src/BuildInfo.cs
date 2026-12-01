@@ -1,3 +1,3 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 [assembly: InternalsVisibleTo("PCMonitor")]
-namespace PCMonitor {public static class BuildInfo {public const string Version="2.0.2";}}
+namespace PCMonitor {public static class BuildInfo {public const string Version="2.1.0";}}

@@ -1,7 +1,7 @@
 using System;using System.Diagnostics;using System.IO;using System.Linq;using System.Security.Cryptography;using System.Text;using System.Threading;using System.Windows;using ModernWpf;
 [assembly:System.Reflection.AssemblyTitle("PC Monitor")]
-[assembly:System.Reflection.AssemblyVersion("2.0.2.0")]
-[assembly:System.Reflection.AssemblyFileVersion("2.0.2.0")]
+[assembly:System.Reflection.AssemblyVersion("2.1.0.0")]
+[assembly:System.Reflection.AssemblyFileVersion("2.1.0.0")]
 namespace PCMonitor {
  public static class Program {
   public const string Version=BuildInfo.Version;

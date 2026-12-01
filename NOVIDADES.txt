@@ -1,3 +1,6 @@
+PC Monitor 2.1.0
+Temperaturas, RPM, coletor isolado e alertas sustentados. Veja SENSORES.md.
+
 PC MONITOR 2.0.2 — 24/10/2026
 
 Correção da inicialização com Windows
