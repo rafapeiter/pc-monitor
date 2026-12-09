@@ -41,7 +41,7 @@ namespace PCMonitor {
   public int max_log_mb=200;
   public bool collect_processes=true;
   public bool collect_windows_events=true;
-  public bool collect_nvidia=true;
+  public bool collect_nvidia=true;public bool check_updates=true;
   public bool collect_sensors=true,sensor_alerts=true;
   public double cpu_temperature_limit_c=90,gpu_temperature_limit_c=85,storage_temperature_limit_c=70;
   public int sensor_alert_seconds=30;

@@ -1,7 +1,7 @@
 using System;using System.Diagnostics;using System.IO;using System.Linq;using System.Security.Cryptography;using System.Text;using System.Threading;using System.Windows;using ModernWpf;
 [assembly:System.Reflection.AssemblyTitle("PC Monitor")]
-[assembly:System.Reflection.AssemblyVersion("2.1.0.0")]
-[assembly:System.Reflection.AssemblyFileVersion("2.1.0.0")]
+[assembly:System.Reflection.AssemblyVersion("2.2.0.0")]
+[assembly:System.Reflection.AssemblyFileVersion("2.2.0.0")]
 namespace PCMonitor {
  public static class Program {
   public const string Version=BuildInfo.Version;
@@ -13,7 +13,7 @@ namespace PCMonitor {
    if(args.Contains("--status-json")){try{Console.WriteLine(Json.Write(BridgeClient.Call(root,"status",new{})));return 0;}catch(Exception ex){Console.WriteLine(Json.Write(new{online=false,error=Util.Clean(ex.Message)}));return 2;}}
    if(args.Contains("--collect-once")){try{using(var engine=new Engine(root)){Thread.Sleep(12500);File.WriteAllText(Path.Combine(root,"collection-result.json"),Json.Write(new{success=engine.Latest!=null,metrics=engine.Latest}));return engine.Latest==null?1:0;}}catch(Exception ex){Directory.CreateDirectory(root);File.WriteAllText(Path.Combine(root,"collection-error.txt"),ex.ToString());return 1;}}
    if(args.Contains("--bridge-test")){using(var engine=new Engine(root))using(var bridge=new MonitorBridge(engine,null,null)){Thread.Sleep(18000);return 0;}}
-   bool trayOnly=args.Contains("--tray");
+   if(!args.Contains("--render-preview")&&AppUpdates.ForwardIfNeeded(root,args))return 0;bool trayOnly=args.Contains("--tray");
    int delayAt=Array.IndexOf(args,"--startup-delay");if(trayOnly&&delayAt>=0){int seconds;if(delayAt+1>=args.Length||!Int32.TryParse(args[delayAt+1],out seconds)||seconds<0||seconds>300)return 2;Thread.Sleep(seconds*1000);}
    bool preview=args.Contains("--render-preview");bool created=true;Mutex mutex=null;
    if(!preview){string token;using(var sha=SHA256.Create())token=BitConverter.ToString(sha.ComputeHash(Encoding.UTF8.GetBytes(root))).Replace("-","").Substring(0,24);mutex=new Mutex(true,"Local\\PCMonitor-"+token,out created);if(!created){if(trayOnly){mutex.Dispose();return 0;}try{BridgeClient.Call(root,"open",new{});}catch{MessageBox.Show("O PC Monitor já está em execução. Abra-o pelo ícone na bandeja.","PC Monitor");}mutex.Dispose();return 0;}}

@@ -11,6 +11,9 @@ O PC Monitor acompanha o uso dos recursos do computador e guarda um histórico l
 Onde encontrar cada informação
 Visão geral mostra métricas e o gráfico recente. Alertas e marcadores reúne avisos e horários registrados por você. Eventos do Windows exibe erros e avisos coletados; selecione uma linha para ler a descrição. Conexão com IA informa o estado da comunicação local. Preferências controla aparência, início com Windows e registros.
 
+Atualizações
+A partir da versão 2.2.0, o PC Monitor verifica releases estáveis do GitHub ao abrir e a cada 6 horas. Uma nova versão acende o ícone de download no painel e um indicador na bandeja. Clique e escolha Baixar e atualizar para verificar o pacote, instalar e reiniciar. Seus registros e preferências são preservados. Se a nova versão falhar ao abrir, o atualizador tenta restaurar a anterior. Em Preferências → Atualizações você pode verificar agora ou desativar a consulta automática. Se houver coletor de sensores configurado, o Windows pedirá permissão para atualizar essa tarefa. Detalhes em ATUALIZACOES.md.
+
 Janela e bandeja
 Fechar ou minimizar a janela mantém a coleta na bandeja, perto do relógio do Windows. Dê dois cliques no ícone para abrir o painel ou use o menu do botão direito. Para encerrar a coleta e o programa, escolha Sair do PC Monitor nesse menu. Iniciar com o Windows abre o monitor recolhido ao entrar na sua conta.
 

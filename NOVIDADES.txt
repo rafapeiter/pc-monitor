@@ -1,3 +1,12 @@
+PC Monitor 2.2.0 — 08/12/2026
+• Consulta automática ao GitHub ao iniciar e a cada 6 horas.
+• Ícone de download com indicador no painel e no ícone da bandeja.
+• Baixar e atualizar: verifica SHA256, instala em outra pasta e reinicia.
+• Preserva preferências, registros e exportações; recupera a versão anterior se a nova não iniciar.
+• Atualiza início com Windows, configuração local MCP e a tarefa existente de sensores.
+• Preferências permite verificar agora e desativar a consulta automática.
+Detalhes em ATUALIZACOES.md.
+
 PC Monitor 2.1.0
 Temperaturas, RPM, coletor isolado e alertas sustentados. Veja SENSORES.md.
 

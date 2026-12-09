@@ -2,13 +2,13 @@
 
 Monitor local de desempenho e eventos do Windows, com interface em português e **integração MCP incluída** (Model Context Protocol). O servidor MCP permite que assistentes compatíveis consultem as métricas, o histórico e os eventos deste computador e registrem marcadores quando solicitado.
 
-Versão do código: **2.1.0**. A versão 2.1.0 adiciona temperaturas e fans; consulte [SENSORES.md](SENSORES.md).
+Versão do código: **2.2.0**. Inclui atualização pelo GitHub ([ATUALIZACOES.md](ATUALIZACOES.md)), temperaturas e fans ([SENSORES.md](SENSORES.md)).
 
 ## Baixar e executar
 
-**[Baixar PC Monitor 2.1.0 para Windows x64](https://github.com/rafapeiter/pc-monitor/releases/download/v2.1.0/PCMonitor-v2.1.0-win-x64.zip)**
+**[Baixar a versão mais recente do PC Monitor para Windows x64](https://github.com/rafapeiter/pc-monitor/releases/latest)**
 
-1. Baixe o arquivo ZIP na [página da release](https://github.com/rafapeiter/pc-monitor/releases/tag/v2.1.0).
+1. Baixe o arquivo `PCMonitor-v<VERSÃO>-win-x64.zip` na [página da release](https://github.com/rafapeiter/pc-monitor/releases/latest).
 2. Extraia todo o conteúdo para uma pasta no computador.
 3. Abra `PCMonitor.exe` dentro da pasta extraída.
 4. Para temperaturas e RPM, abra **Temperaturas e fans → Configurar coletor de sensores**. O Windows pedirá permissão administrativa. Se necessário, o instalador baixará o driver oficial PawnIO e verificará hash e assinatura.
@@ -23,6 +23,7 @@ O pacote já contém o executável, as bibliotecas necessárias, o servidor `PCM
 - Marcadores manuais para investigar lentidão e travamentos.
 - Interface WPF com temas claro e escuro, ajuda e execução na bandeja.
 - Inicialização opcional com o Windows, com atraso de 30 segundos.
+- Verificação automática de releases oficiais; ícone no painel e na bandeja e botão **Baixar e atualizar**. Instala, reinicia e preserva os dados, com recuperação da versão anterior se a nova não iniciar.
 - Servidor MCP local, com transporte stdio e sete ferramentas.
 
 ## Requisitos
@@ -107,7 +108,8 @@ Temperaturas da CPU, GPU e discos e RPM de fans são opcionais e dependem de sen
 - `build.ps1`: compilação e montagem do servidor da integração.
 - `integration/pc-monitor-plugin/`: integração MCP e instruções do assistente.
 - `AJUDA.txt`: guia detalhado do aplicativo.
-- `NOVIDADES.txt`: alterações da versão 2.1.0.
+- `ATUALIZACOES.md`: uso do atualizador e formato dos pacotes publicados.
+- `NOVIDADES.txt`: alterações das versões.
 - `THIRD-PARTY.txt` e `MODERNWPF-LICENSE.txt`: dependência da interface e sua licença.
 
 O arquivo `MODERNWPF-LICENSE.txt` se aplica à biblioteca ModernWpfUI. Ele não define uma licença para o código do PC Monitor.

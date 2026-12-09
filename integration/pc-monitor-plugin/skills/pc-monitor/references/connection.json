@@ -1,6 +1,6 @@
 {
   "mcp_server": "pc_monitor",
-  "executable": "%LOCALAPPDATA%/Programs/PCMonitor/2.1.0/PCMonitor.Mcp.exe",
+  "executable": "%LOCALAPPDATA%/Programs/PCMonitor/2.2.0/PCMonitor.Mcp.exe",
   "data_root": "%LOCALAPPDATA%/PCMonitor",
   "read_only_cli_example": [
     "--data-dir",
